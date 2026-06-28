@@ -4,25 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Starlink Installer Field Tool</title>
-    <!-- Tailwind CSS for clean, rapid mobile styling -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
 
     <div class="max-w-md mx-auto p-4 space-y-6">
-        <!-- Header -->
         <header class="text-center py-4 border-b border-slate-700">
             <h1 class="text-2xl font-bold text-sky-400">Installer Field Tool</h1>
-            <p class="text-xs text-slate-400 mt-1">Open-Source Starlink Site Assessment v1.0</p>
+            <p class="text-xs text-slate-400 mt-1">Open-Source Site Assessment v1.1</p>
         </header>
 
-        <!-- Module 1: Mast Height Calculator -->
         <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
             <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">
                 📐 Mast Height Calculator
             </h2>
             
             <div class="space-y-4">
+                
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Job Site Region (Auto-Sets Angle)</label>
+                    <select id="regionSelect" onchange="updateAngle()" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
+                        <option value="25">Legacy Standard / Unconfirmed (25°)</option>
+                        <option value="20">East & Central TX (Pittsburg / Somerville) (20°)</option>
+                        <option value="10">Midwest & Rockies (CO / KS / MO) (10°)</option>
+                        <option value="5">Extreme North (>62° Latitude) (5°)</option>
+                    </select>
+                </div>
+
                 <div>
                     <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Distance to Trees / Obstruction (Feet)</label>
                     <input type="number" id="distance" value="200" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
@@ -49,7 +57,6 @@
                 </button>
             </div>
 
-            <!-- Results Output -->
             <div id="mastResult" class="hidden mt-5 p-4 bg-slate-900 rounded-lg border border-slate-700 space-y-2">
                 <div class="flex justify-between text-sm">
                     <span class="text-slate-400">Bare Minimum Height:</span>
@@ -62,7 +69,6 @@
             </div>
         </section>
 
-        <!-- Module 2: Cable Run Voltage Drop Quick-Check -->
         <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
             <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">
                 ⚡ Cat6 Cable PoE Check
@@ -78,13 +84,18 @@
             </div>
 
             <div id="cableResult" class="hidden mt-4 p-3 rounded-lg text-sm font-medium text-center">
-                <!-- Status populated by JS -->
-            </div>
+                </div>
         </section>
     </div>
 
-    <!-- Application Logic -->
     <script>
+        // Update the angle input when a new region is selected
+        function updateAngle() {
+            const regionDropdown = document.getElementById('regionSelect');
+            const angleInput = document.getElementById('angle');
+            angleInput.value = regionDropdown.value;
+        }
+
         function calculateMast() {
             const D = parseFloat(document.getElementById('distance').value);
             const Ht = parseFloat(document.getElementById('treeHeight').value);
@@ -114,7 +125,6 @@
             
             resultDiv.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'bg-red-955', 'text-red-300', 'bg-amber-950', 'text-amber-300');
 
-            // Quick reference rules of thumb for 23AWG standard pure copper Cat6 running ~48V PoE
             if (length <= 150) {
                 resultDiv.innerText = "🟢 Safe: Minimal voltage drop. Standard 23AWG Cat6 will work perfectly.";
                 resultDiv.classList.add('bg-emerald-950', 'text-emerald-300');
