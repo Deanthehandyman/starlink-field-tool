@@ -3,97 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Starlink Installer Field Tool</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Ultimate Installer Field Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Hide all modules by default for clean navigation */
+        .module { display: none; }
+        .module.active { display: block; }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans pb-20">
 
-    <div class="max-w-md mx-auto p-4 space-y-6">
+    <div class="max-w-md mx-auto p-4 space-y-4">
         <header class="text-center py-4 border-b border-slate-700">
             <h1 class="text-2xl font-bold text-sky-400">Installer Field Tool</h1>
-            <p class="text-xs text-slate-400 mt-1">Open-Source Site Assessment v1.1</p>
+            <p class="text-xs text-slate-400 mt-1">Open-Source Site Assessment v2.0</p>
         </header>
 
-        <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
-            <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">
-                📐 Mast Height Calculator
-            </h2>
-            
-            <div class="space-y-4">
-                
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Job Site Region (Auto-Sets Angle)</label>
-                    <select id="regionSelect" onchange="updateAngle()" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
-                        <option value="25">Legacy Standard / Unconfirmed (25°)</option>
-                        <option value="20">East & Central TX (Pittsburg / Somerville) (20°)</option>
-                        <option value="10">Midwest & Rockies (CO / KS / MO) (10°)</option>
-                        <option value="5">Extreme North (>62° Latitude) (5°)</option>
-                    </select>
-                </div>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+            <button onclick="showModule('mastMod')" class="nav-btn bg-slate-700 hover:bg-slate-600 p-2 rounded text-sm font-bold text-sky-300">Mast Math</button>
+            <button onclick="showModule('ptpMod')" class="nav-btn bg-slate-700 hover:bg-slate-600 p-2 rounded text-sm font-bold text-amber-300">PtP Bridge</button>
+            <button onclick="showModule('powerMod')" class="nav-btn bg-slate-700 hover:bg-slate-600 p-2 rounded text-sm font-bold text-emerald-300">Off-Grid Power</button>
+            <button onclick="showModule('aimingMod')" class="nav-btn bg-slate-700 hover:bg-slate-600 p-2 rounded text-sm font-bold text-rose-300">Cell Aiming</button>
+        </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Distance to Trees / Obstruction (Feet)</label>
-                    <input type="number" id="distance" value="200" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
-                </div>
-                
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Estimated Tree Height (Feet)</label>
-                    <input type="number" id="treeHeight" value="120" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
+        <div id="mastMod" class="module active space-y-6">
+            <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">📐 Mast Height Calculator</h2>
+                <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Look Angle (Degrees)</label>
-                        <input type="number" id="angle" value="25" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Job Site Region</label>
+                        <select id="regionSelect" onchange="updateAngle()" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                            <option value="25">Legacy Standard / Unknown (25°)</option>
+                            <option value="20">East & Central TX / Southern US (20°)</option>
+                            <option value="10">Midwest & Rockies (10°)</option>
+                            <option value="5">Extreme North (5°)</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Safety Buffer (Feet)</label>
-                        <input type="number" id="buffer" value="5" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Distance to Trees (Feet)</label>
+                        <input type="number" id="distance" value="200" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Estimated Tree Height (Feet)</label>
+                        <input type="number" id="treeHeight" value="120" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Look Angle (°)</label>
+                            <input type="number" id="angle" value="25" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Buffer (Ft)</label>
+                            <input type="number" id="buffer" value="5" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                        </div>
+                    </div>
+                    <button onclick="calculateMast()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded mt-2">Calculate Height</button>
+                </div>
+                <div id="mastResult" class="hidden mt-4 p-3 bg-slate-900 rounded-lg border border-slate-700">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-300 font-medium">Req Pole Height:</span>
+                        <span id="recHeight" class="text-xl font-mono font-bold text-emerald-400">0 ft</span>
                     </div>
                 </div>
+            </section>
 
-                <button onclick="calculateMast()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded transition duration-200 mt-2">
-                    Calculate Required Height
-                </button>
-            </div>
+            <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">⚡ Cat6 PoE Check</h2>
+                <div class="flex gap-2">
+                    <input type="number" id="cableLength" value="150" class="w-2/3 bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                    <button onclick="checkCable()" class="w-1/3 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded">Check</button>
+                </div>
+                <div id="cableResult" class="hidden mt-4 p-3 rounded-lg text-sm text-center"></div>
+            </section>
+        </div>
 
-            <div id="mastResult" class="hidden mt-5 p-4 bg-slate-900 rounded-lg border border-slate-700 space-y-2">
-                <div class="flex justify-between text-sm">
-                    <span class="text-slate-400">Bare Minimum Height:</span>
-                    <span id="minHeight" class="font-mono font-semibold">0 ft</span>
+        <div id="ptpMod" class="module">
+            <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-lg font-semibold text-amber-300 mb-2">📡 PtP Bridge Estimator</h2>
+                <p class="text-xs text-slate-400 mb-4">Calculates the 60% Fresnel Zone clearance needed to beam Wi-Fi across a property without ground interference.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Frequency</label>
+                        <select id="ptpFreq" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                            <option value="5">5 GHz (High Speed, Short Range)</option>
+                            <option value="2.4">2.4 GHz (Better Penetration)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Distance Between Buildings (Miles)</label>
+                        <input type="number" id="ptpDist" value="0.25" step="0.05" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                    </div>
+                    <button onclick="calculatePtP()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded">Calculate Clearance</button>
                 </div>
-                <div class="flex justify-between items-center pt-2 border-t border-slate-800">
-                    <span class="text-slate-300 font-medium">Recommended Pole Height:</span>
-                    <span id="recHeight" class="text-xl font-mono font-bold text-emerald-400">0 ft</span>
+                <div id="ptpResult" class="hidden mt-4 p-3 bg-slate-900 rounded-lg border border-slate-700 text-center">
+                    <span class="text-slate-300 text-sm block">Minimum Mount Height (Above Ground):</span>
+                    <span id="ptpHeight" class="text-xl font-mono font-bold text-amber-400">0 ft</span>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
-            <h2 class="text-lg font-semibold text-sky-300 mb-4 flex items-center gap-2">
-                ⚡ Cat6 Cable PoE Check
-            </h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Total Extension Length (Feet)</label>
-                    <input type="number" id="cableLength" value="150" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white focus:border-sky-500 focus:outline-none">
+        <div id="powerMod" class="module">
+            <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-lg font-semibold text-emerald-300 mb-2">🔋 Off-Grid Load Sizer</h2>
+                <p class="text-xs text-slate-400 mb-4">Size a 12V travel trailer battery bank and solar array for 24/7 internet.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Equipment Draw (Watts)</label>
+                        <input type="number" id="wattsDraw" value="75" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                        <p class="text-xs text-slate-500 mt-1">Starlink avg: ~50-75W</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Battery Chemistry</label>
+                        <select id="battType" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                            <option value="0.8">Lithium LiFePO4 (80% Usable)</option>
+                            <option value="0.5">Lead Acid / AGM (50% Usable)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Average Daily Sun Hours</label>
+                        <input type="number" id="sunHours" value="5" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white">
+                    </div>
+                    <button onclick="calculatePower()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded">Size System</button>
                 </div>
-                <button onclick="checkCable()" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition duration-200">
-                    Check Voltage Drop
-                </button>
-            </div>
+                <div id="powerResult" class="hidden mt-4 p-3 bg-slate-900 rounded-lg border border-slate-700 space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-300">Min 12V Battery Bank:</span>
+                        <span id="battNeeded" class="font-mono font-bold text-emerald-400">0 Ah</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-300">Min Solar Panel Array:</span>
+                        <span id="solarNeeded" class="font-mono font-bold text-sky-400">0 W</span>
+                    </div>
+                </div>
+            </section>
+        </div>
 
-            <div id="cableResult" class="hidden mt-4 p-3 rounded-lg text-sm font-medium text-center">
+        <div id="aimingMod" class="module">
+            <section class="bg-slate-800 p-5 rounded-xl shadow-lg border border-slate-700">
+                <h2 class="text-lg font-semibold text-rose-300 mb-2">🧭 Cell Booster Aiming</h2>
+                <p class="text-xs text-slate-400 mb-4">Input GPS coordinates to get the exact true-north bearing for a directional Yagi antenna.</p>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">My Lat</label>
+                            <input type="number" id="myLat" placeholder="33.0" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">My Lon</label>
+                            <input type="number" id="myLon" placeholder="-94.9" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Tower Lat</label>
+                            <input type="number" id="twrLat" placeholder="33.1" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 uppercase mb-1">Tower Lon</label>
+                            <input type="number" id="twrLon" placeholder="-95.0" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-white text-sm">
+                        </div>
+                    </div>
+                    <button onclick="calculateBearing()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded">Calculate Bearing</button>
                 </div>
-        </section>
+                <div id="bearingResult" class="hidden mt-4 p-3 bg-slate-900 rounded-lg border border-slate-700 text-center">
+                    <span class="text-slate-300 text-sm block">Aim Antenna At:</span>
+                    <span id="bearingDeg" class="text-2xl font-mono font-bold text-rose-400">0° (N)</span>
+                </div>
+            </section>
+        </div>
+
     </div>
 
     <script>
-        // Update the angle input when a new region is selected
+        // Tab Navigation
+        function showModule(modId) {
+            document.querySelectorAll('.module').forEach(el => el.classList.remove('active'));
+            document.getElementById(modId).classList.add('active');
+        }
+
+        // Mast Calculator
         function updateAngle() {
-            const regionDropdown = document.getElementById('regionSelect');
-            const angleInput = document.getElementById('angle');
-            angleInput.value = regionDropdown.value;
+            document.getElementById('angle').value = document.getElementById('regionSelect').value;
         }
 
         function calculateMast() {
@@ -101,40 +191,93 @@
             const Ht = parseFloat(document.getElementById('treeHeight').value);
             const E = parseFloat(document.getElementById('angle').value);
             const buffer = parseFloat(document.getElementById('buffer').value);
+            
+            if(isNaN(D) || isNaN(Ht) || isNaN(E)) return;
 
-            if (isNaN(D) || isNaN(Ht) || isNaN(E) || isNaN(buffer)) return;
-
-            // Convert degrees to radians for JS Math functions
             const radians = E * (Math.PI / 180);
-            
-            // Core Formula: Hp = Ht - (D * tan(E))
             const minHeight = Ht - (D * Math.tan(radians));
+            const finalRec = (minHeight < 0 ? 0 : minHeight) + buffer;
             
-            const finalMin = minHeight < 0 ? 0 : minHeight;
-            const finalRec = finalMin + buffer;
-
-            // Display outputs
-            document.getElementById('minHeight').innerText = finalMin.toFixed(1) + ' ft';
             document.getElementById('recHeight').innerText = Math.ceil(finalRec) + ' ft';
             document.getElementById('mastResult').classList.remove('hidden');
         }
 
+        // PoE Checker
         function checkCable() {
-            const length = parseFloat(document.getElementById('cableLength').value);
-            const resultDiv = document.getElementById('cableResult');
+            const len = parseFloat(document.getElementById('cableLength').value);
+            const res = document.getElementById('cableResult');
+            res.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'bg-amber-950', 'text-amber-300', 'bg-red-950', 'text-red-300');
             
-            resultDiv.classList.remove('hidden', 'bg-emerald-950', 'text-emerald-300', 'bg-red-955', 'text-red-300', 'bg-amber-950', 'text-amber-300');
-
-            if (length <= 150) {
-                resultDiv.innerText = "🟢 Safe: Minimal voltage drop. Standard 23AWG Cat6 will work perfectly.";
-                resultDiv.classList.add('bg-emerald-950', 'text-emerald-300');
-            } else if (length > 150 && length <= 250) {
-                resultDiv.innerText = "⚠️ Caution: Noticeable drop. Use high-quality, pure copper 22AWG Cat6A shielded cable.";
-                resultDiv.classList.add('bg-amber-950', 'text-amber-300');
+            if (len <= 150) {
+                res.innerText = "🟢 Safe: Standard 23AWG Cat6 OK.";
+                res.classList.add('bg-emerald-950', 'text-emerald-300');
+            } else if (len <= 250) {
+                res.innerText = "⚠️ Caution: Use pure copper 22AWG Cat6A.";
+                res.classList.add('bg-amber-950', 'text-amber-300');
             } else {
-                resultDiv.innerText = "🔴 Critical: High risk of boot loops or dropouts. Consider a remote PoE injector setup near the base of the pole.";
-                resultDiv.classList.add('bg-red-950', 'text-red-300');
+                res.innerText = "🔴 Critical: PoE Drop high. Use remote injector.";
+                res.classList.add('bg-red-950', 'text-red-300');
             }
+        }
+
+        // PtP Fresnel Calculator
+        function calculatePtP() {
+            const freq = parseFloat(document.getElementById('ptpFreq').value);
+            const dist = parseFloat(document.getElementById('ptpDist').value);
+            if(isNaN(freq) || isNaN(dist)) return;
+
+            // Radius (ft) = 72.05 * sqrt( D_miles / (4 * Freq_GHz) )
+            const maxRadius = 72.05 * Math.sqrt(dist / (4 * freq));
+            // 60% clear rule for standard networking
+            const clearance = maxRadius * 0.6;
+
+            document.getElementById('ptpHeight').innerText = clearance.toFixed(1) + ' ft';
+            document.getElementById('ptpResult').classList.remove('hidden');
+        }
+
+        // Off Grid Calculator
+        function calculatePower() {
+            const watts = parseFloat(document.getElementById('wattsDraw').value);
+            const eff = parseFloat(document.getElementById('battType').value);
+            const sun = parseFloat(document.getElementById('sunHours').value);
+            if(isNaN(watts) || isNaN(sun)) return;
+
+            const dailyWh = watts * 24;
+            // 12V system baseline
+            const totalAhNeeded = dailyWh / 12;
+            const battNeeded = totalAhNeeded / eff; 
+            
+            // Solar required to replenish daily load + 20% inefficiency buffer
+            const solarNeeded = (dailyWh / sun) * 1.2;
+
+            document.getElementById('battNeeded').innerText = Math.ceil(battNeeded) + ' Ah';
+            document.getElementById('solarNeeded').innerText = Math.ceil(solarNeeded) + ' W';
+            document.getElementById('powerResult').classList.remove('hidden');
+        }
+
+        // Cell Aiming Compass (Haversine Bearing)
+        function calculateBearing() {
+            const lat1 = parseFloat(document.getElementById('myLat').value) * (Math.PI/180);
+            const lon1 = parseFloat(document.getElementById('myLon').value) * (Math.PI/180);
+            const lat2 = parseFloat(document.getElementById('twrLat').value) * (Math.PI/180);
+            const lon2 = parseFloat(document.getElementById('twrLon').value) * (Math.PI/180);
+
+            if(isNaN(lat1) || isNaN(lat2)) return;
+
+            const dLon = lon2 - lon1;
+            const y = Math.sin(dLon) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+            
+            let bearing = Math.atan2(y, x) * (180/Math.PI);
+            bearing = (bearing + 360) % 360; // Normalize 0-360
+
+            let dir = "N";
+            if (bearing > 45 && bearing <= 135) dir = "E";
+            else if (bearing > 135 && bearing <= 225) dir = "S";
+            else if (bearing > 225 && bearing <= 315) dir = "W";
+
+            document.getElementById('bearingDeg').innerText = `${Math.round(bearing)}° (${dir})`;
+            document.getElementById('bearingResult').classList.remove('hidden');
         }
     </script>
 </body>
